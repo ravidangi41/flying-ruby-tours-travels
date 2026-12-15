@@ -1,0 +1,33 @@
+# Flying Ruby Tours & Travels
+# Azure DevOps CI Pipeline
+
+trigger:
+  - main
+
+pool:
+  name: localhost
+
+variables:
+  nodeVersion: '24.x'
+  projectName: 'Flying Ruby Tours & Travels'
+
+steps:
+  - checkout: self
+    displayName: 'Checkout Flying Ruby Source Code'
+
+  - task: NodeTool@0
+    displayName: 'Install Node.js'
+    inputs:
+      versionSpec: '$(nodeVersion)'
+
+  - script: npm ci
+    displayName: 'Install Project Dependencies'
+
+  - script: |
+      node --check server.js
+      node --check tours.js
+    displayName: 'Validate Backend JavaScript'
+
+  - script: |
+      node -e "const p=require('./package.json'); console.log('Project:', p.name); console.log('Version:', p.version)"
+    displayName: 'Verify Project Configuration'
