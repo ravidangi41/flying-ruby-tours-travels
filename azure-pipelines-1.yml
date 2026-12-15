@@ -1,0 +1,26 @@
+trigger:
+  - main
+
+pool:
+  name: localhost
+
+steps:
+  - task: NodeTool@0
+    displayName: 'Install Node.js 24'
+    inputs:
+      versionSpec: '24.x'
+
+  - script: npm ci --ignore-scripts
+    displayName: 'Install Flying Ruby Dependencies'
+
+  - script: npm test
+    displayName: 'Validate Flying Ruby Project'
+
+  - task: AzureWebApp@1
+    displayName: 'Deploy Flying Ruby Website'
+    inputs:
+      azureSubscription: 'Flying Ruby'
+      appType: 'webAppLinux'
+      appName: 'FlyingRubywebapp'
+      package: '$(System.DefaultWorkingDirectory)'
+      runtimeStack: 'NODE|24-lts'
