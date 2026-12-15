@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Flying Ruby Tours & Travels - Explore India and discover the world with unforgettable travel experiences.">
+  <title>Flying Ruby | Tours & Travels</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #172033;
+      background: #f7f9fc;
+    }
+
+    header {
+      background: #092342;
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #f5bd63;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .login {
+      background: #e9ad52;
+      color: #092342;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .hero {
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      padding: 70px 8%;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(4,22,45,.88), rgba(4,22,45,.2)),
+        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800') center/cover;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 62px);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      background: #edb85d;
+      color: #092342;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 65px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      color: #092342;
+      margin-bottom: 10px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,.08);
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card h3 {
+      color: #092342;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #667085;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .booking {
+      background: #eaf0f7;
+      text-align: center;
+    }
+
+    .booking form {
+      max-width: 650px;
+      margin: auto;
+      display: grid;
+      gap: 15px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccd5e0;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      padding: 14px;
+      background: #092342;
+      color: white;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #bookingMessage {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .loading-message,
+    .error-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 20px;
+      color: #667085;
+    }
+
+    footer {
+      background: #092342;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      line-height: 2;
+    }
+
+    @media(max-width: 650px) {
+      header {
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✈ FLYING RUBY</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#india">India Tours</a>
+    <a href="#world">World Tours</a>
+    <a href="#booking">Bookings</a>
+    <a href="#contact">Contact</a>
+    <a href="#login" class="login">Login</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Explore India. Discover the World.</h1>
+      <p>
+        Experience unforgettable journeys with Flying Ruby Tours & Travels.
+        Discover beautiful destinations, exciting holiday packages
+        and memorable travel experiences.
+      </p>
+      <a href="#india" class="btn">Explore Destinations</a>
+    </div>
+  </section>
+
+  <section id="india">
+    <div class="section-title">
+      <h2>Explore Incredible India</h2>
+      <p>Discover the beauty and diversity of India.</p>
+    </div>
+
+    <div class="cards" id="indiaTours">
+      <p class="loading-message">Loading India tour packages...</p>
+    </div>
+  </section>
+
+  <section id="world">
+    <div class="section-title">
+      <h2>Discover the World</h2>
+      <p>Your next international adventure starts here.</p>
+    </div>
+
+    <div class="cards" id="worldTours">
+      <p class="loading-message">Loading international tour packages...</p>
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="section-title">
+      <h2>Plan Your Next Journey</h2>
+      <p>Send us your travel enquiry.</p>
+    </div>
+
+    <form id="bookingForm">
+      <input
+        type="text"
+        name="name"
+        placeholder="Your Full Name"
+        maxlength="100"
+        required
+      >
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Your Email Address"
+        maxlength="254"
+        required
+      >
+
+      <input
+        type="tel"
+        name="phone"
+        placeholder="Your Phone Number"
+        minlength="7"
+        maxlength="20"
+        required
+      >
+
+      <select name="destination" id="bookingDestination" required>
+        <option value="">Select Destination</option>
+        <option value="India">India</option>
+        <option value="Singapore">Singapore</option>
+        <option value="Dubai">Dubai</option>
+        <option value="Thailand">Thailand</option>
+        <option value="Switzerland">Switzerland</option>
+        <option value="Other">Other International Destination</option>
+      </select>
+
+      <input
+        type="date"
+        name="travelDate"
+        id="travelDate"
+        required
+      >
+
+      <textarea
+        name="message"
+        rows="4"
+        maxlength="1000"
+        placeholder="Tell us about your travel plans"
+      ></textarea>
+
+      <button type="submit" id="bookingButton">
+        Submit Travel Enquiry
+      </button>
+    </form>
+
+    <p id="bookingMessage" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="login">
+    <div class="section-title">
+      <h2>Customer Login</h2>
+      <p>
+        Customer account functionality will be connected to our
+        secure backend in the next development phase.
+      </p>
+      <a href="#booking" class="btn">Send Travel Enquiry</a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <h2>FLYING RUBY TOURS & TRAVELS</h2>
+  <p>Explore India. Discover the World.</p>
+  <p>Travel Experiences | Holiday Packages | International Tours</p>
+  <p>© 2026 Flying Ruby Tours & Travels. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// Tour package images
+const tourImages = {
+  1: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65b?w=700',
+  2: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=700',
+  3: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=700',
+  4: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700',
+  5: 'https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=700',
+  6: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700'
+};
+
+// Create tour card
+function createTourCard(tour) {
+  const card = document.createElement('article');
+  card.className = 'card';
+
+  const img = document.createElement('img');
+  img.src = tourImages[tour.id] || tourImages[6];
+  img.alt = tour.name;
+  img.loading = 'lazy';
+
+  const content = document.createElement('div');
+  content.className = 'card-content';
+
+  const heading = document.createElement('h3');
+  heading.textContent = tour.name;
+
+  const description = document.createElement('p');
+  description.textContent = tour.description;
+
+  const destination = document.createElement('p');
+  destination.textContent =
+    'Destination: ' +
+    (tour.destination || tour.destinations || tour.country);
+
+  const duration = document.createElement('p');
+  duration.textContent = 'Duration: ' + tour.duration;
+
+  const price = document.createElement('p');
+  price.textContent =
+    'Starting from ' + tour.currency + ' ' +
+    Number(tour.price).toLocaleString('en-IN');
+
+  const link = document.createElement('a');
+  link.className = 'btn';
+  link.href = '#booking';
+  link.textContent = 'Enquire Now';
+
+  link.addEventListener('click', function () {
+    const select = document.getElementById('bookingDestination');
+    const country = tour.country;
+
+    const matchingOption = Array.from(select.options).find(
+      option => option.value === country
+    );
+
+    select.value = matchingOption ? country : 'Other';
+  });
+
+  content.append(
+    heading,
+    description,
+    destination,
+    duration,
+    price,
+    link
+  );
+
+  card.append(img, content);
+
+  return card;
+}
+
+// Load tour packages from backend
+async function loadTours() {
+  const indiaContainer = document.getElementById('indiaTours');
+  const worldContainer = document.getElementById('worldTours');
+
+  try {
+    const response = await fetch('/api/tours');
+
+    if (!response.ok) {
+      throw new Error('Unable to fetch tour packages');
+    }
+
+    const result = await response.json();
+
+    if (result.status !== 'success' || !Array.isArray(result.data)) {
+      throw new Error('Invalid tour API response');
+    }
+
+    indiaContainer.innerHTML = '';
+    worldContainer.innerHTML = '';
+
+    const indiaPackages = result.data.filter(
+      tour => tour.country === 'India'
+    );
+
+    const internationalPackages = result.data.filter(
+      tour => tour.country !== 'India'
+    );
+
+    if (indiaPackages.length === 0) {
+      indiaContainer.textContent =
+        'No India tour packages available.';
+    } else {
+      indiaPackages.forEach(tour => {
+        indiaContainer.appendChild(createTourCard(tour));
+      });
+    }
+
+    if (internationalPackages.length === 0) {
+      worldContainer.textContent =
+        'No international tour packages available.';
+    } else {
+      internationalPackages.forEach(tour => {
+        worldContainer.appendChild(createTourCard(tour));
+      });
+    }
+
+  } catch (error) {
+    console.error('Tour loading error:', error);
+
+    indiaContainer.textContent =
+      'Unable to load India tours. Please try again later.';
+
+    worldContainer.textContent =
+      'Unable to load international tours. Please try again later.';
+  }
+}
+
+// Set minimum travel date to today
+const travelDateInput = document.getElementById('travelDate');
+const today = new Date();
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split('T')[0];
+
+travelDateInput.min = localToday;
+
+// Submit booking enquiry to backend
+document.getElementById('bookingForm').addEventListener(
+  'submit',
+  async function(event) {
+    event.preventDefault();
+
+    const form = this;
+    const button = document.getElementById('bookingButton');
+    const message = document.getElementById('bookingMessage');
+
+    const formData = new FormData(form);
+
+    const bookingData = {
+      name: formData.get('name').trim(),
+      email: formData.get('email').trim(),
+      phone: formData.get('phone').trim(),
+      destination: formData.get('destination'),
+      travelDate: formData.get('travelDate'),
+      message: formData.get('message').trim()
+    };
+
+    button.disabled = true;
+    button.textContent = 'Submitting...';
+    message.textContent = 'Sending your travel enquiry...';
+    message.style.color = '#667085';
+
+    try {
+      const response = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(bookingData)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Booking submission failed.');
+      }
+
+      message.textContent = result.message;
+      message.style.color = '#126b43';
+
+      form.reset();
+
+    } catch (error) {
+      console.error('Booking submission error:', error);
+
+      message.textContent =
+        error.message || 'Unable to submit enquiry. Please try again.';
+
+      message.style.color = '#b42318';
+
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Submit Travel Enquiry';
+    }
+  }
+);
+
+// Initialize website
+loadTours();
+
+</script>
+
+</body>
+</html>
