@@ -5,7 +5,19 @@ A full-stack travel and tour booking web application built using Node.js and Exp
 🌍 Project Overview
 https://flyingrubywebaap-afhrg0a8axfyfza5.westus3-01.azurewebsites.net/#india
 Flying Ruby Tours & Travels is a travel website designed to showcase tour packages across India and international destinations. Users can explore destinations, view package details, and submit travel enquiries through the booking form.
+## Azure Deployment Screenshots
 
+### 1. Website Homepage
+![Website Homepage](azure-web-image/web%20app%20main%20page.png)
+
+### 2. Travel Booking Page
+![Travel Booking Page](azure-web-image/travel-booking-page.png)
+
+### 3. India Tours
+![India Tours](azure-web-image/web-app-india-tours.png)
+
+### 4. World Tours
+![World Tours](azure-web-image/web-app-world-tour.png)
 🚀 Key Features
 
 - Responsive travel website interface
